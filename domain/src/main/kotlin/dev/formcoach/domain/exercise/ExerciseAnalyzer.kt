@@ -4,6 +4,7 @@ import dev.formcoach.domain.pose.PoseFrame
 import dev.formcoach.domain.view.CameraView
 
 enum class FormIssue {
+    NOT_DEEP_ENOUGH,
     HIPS_SAGGING,
     HIPS_TOO_HIGH,
     HANDS_TOO_FORWARD,
