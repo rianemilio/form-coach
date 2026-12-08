@@ -10,6 +10,9 @@ enum class FormIssue {
     HANDS_TOO_BACK,
     HANDS_UNEVEN,
     ELBOWS_FLARED,
+    LEANING_FORWARD,
+    HEELS_LIFTING,
+    KNEES_CAVING_IN,
 }
 
 enum class HandPlacement {
