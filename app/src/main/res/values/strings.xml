@@ -3,6 +3,8 @@
     <string name="camera_permission_rationale">Form Coach needs the camera to follow your movements. Video never leaves your phone.</string>
     <string name="camera_permission_allow">Allow camera</string>
     <string name="switch_camera">Switch camera</string>
+    <string name="record_start">Record</string>
+    <string name="record_stop">Stop and share</string>
 
     <string name="exercise_push_up">Push-up</string>
     <string name="exercise_squat">Squat</string>

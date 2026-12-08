@@ -29,9 +29,10 @@ import kotlinx.coroutines.flow.update
 
 /**
  * Runs MediaPipe pose detection on camera frames. Model creation and
- * detection happen on [executor]; results arrive on MediaPipe's thread.
+ * detection happen on [executor]; results arrive on MediaPipe's thread,
+ * where each unsmoothed frame is also handed to [onRawFrame].
  */
-class PoseEngine(context: Context) : ImageAnalysis.Analyzer {
+class PoseEngine(context: Context, private val onRawFrame: (PoseFrame) -> Unit) : ImageAnalysis.Analyzer {
     private val appContext = context.applicationContext
     private val tierStore = ModelTierStore(appContext)
     private val smoother = PoseSmoother()
@@ -113,11 +114,12 @@ class PoseEngine(context: Context) : ImageAnalysis.Analyzer {
         if (_state.value.tier == ModelTier.FULL && tierPolicy.shouldDowngrade(timestampMs)) {
             downgradeRequested = true
         }
-        val detected = result.landmarks().firstOrNull()
-        val frame = detected?.let { landmarks ->
-            val aspectRatio = input.width.toFloat() / input.height
-            smoother.smooth(PoseFrame(timestampMs, landmarks.map { it.toLandmark() }, aspectRatio))
+        val aspectRatio = input.width.toFloat() / input.height
+        val raw = result.landmarks().firstOrNull()?.let { landmarks ->
+            PoseFrame(timestampMs, landmarks.map { it.toLandmark() }, aspectRatio)
         }
+        raw?.let(onRawFrame)
+        val frame = raw?.let(smoother::smooth)
         if (frame == null) smoother.reset()
         _state.update {
             it.copy(frame = frame, imageWidth = input.width, imageHeight = input.height, fps = fps)

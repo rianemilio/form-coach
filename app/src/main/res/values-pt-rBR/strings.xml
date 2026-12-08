@@ -2,6 +2,8 @@
     <string name="camera_permission_rationale">O Form Coach precisa da câmera para acompanhar seus movimentos. O vídeo nunca sai do seu celular.</string>
     <string name="camera_permission_allow">Permitir câmera</string>
     <string name="switch_camera">Trocar câmera</string>
+    <string name="record_start">Gravar</string>
+    <string name="record_stop">Parar e compartilhar</string>
 
     <string name="exercise_push_up">Flexão</string>
     <string name="exercise_squat">Agachamento</string>
