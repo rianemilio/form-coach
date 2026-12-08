@@ -2,4 +2,39 @@
     <string name="camera_permission_rationale">O Form Coach precisa da câmera para acompanhar seus movimentos. O vídeo nunca sai do seu celular.</string>
     <string name="camera_permission_allow">Permitir câmera</string>
     <string name="switch_camera">Trocar câmera</string>
+
+    <string name="exercise_push_up">Flexão</string>
+    <string name="exercise_squat">Agachamento</string>
+
+    <string name="view_side">Vista lateral</string>
+    <string name="view_front">Vista frontal</string>
+    <string name="view_unknown">Enquadre o corpo inteiro</string>
+
+    <string name="reps_label">repetições</string>
+    <string name="set_label">Série %d</string>
+    <string name="previous_sets">Anteriores: %s</string>
+
+    <string name="hands_narrow">Mãos: fechadas</string>
+    <string name="hands_shoulder_width">Mãos: na largura dos ombros</string>
+    <string name="hands_wide">Mãos: abertas</string>
+    <string name="hands_under_shoulders">Mãos: embaixo dos ombros</string>
+    <string name="hands_forward">Mãos: à frente dos ombros</string>
+    <string name="hands_back">Mãos: atrás dos ombros</string>
+
+    <string name="issue_not_deep_enough">Desça mais</string>
+    <string name="issue_hips_sagging">Suba o quadril</string>
+    <string name="issue_hips_too_high">Abaixe o quadril</string>
+    <string name="issue_hands_too_forward">Traga as mãos para baixo dos ombros</string>
+    <string name="issue_hands_too_back">Leve as mãos para a frente, embaixo dos ombros</string>
+    <string name="issue_hands_uneven">Centralize as mãos</string>
+    <string name="issue_elbows_flared">Cotovelos mais perto do corpo</string>
+    <string name="issue_leaning_forward">Mantenha o peito erguido</string>
+    <string name="issue_heels_lifting">Calcanhares no chão</string>
+    <string name="issue_knees_caving_in">Joelhos para fora</string>
+
+    <plurals name="cue_set_done">
+        <item quantity="one">Série concluída: %d repetição</item>
+        <item quantity="many">Série concluída: %d repetições</item>
+        <item quantity="other">Série concluída: %d repetições</item>
+    </plurals>
 </resources>

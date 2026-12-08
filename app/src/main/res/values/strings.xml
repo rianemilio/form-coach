@@ -3,4 +3,38 @@
     <string name="camera_permission_rationale">Form Coach needs the camera to follow your movements. Video never leaves your phone.</string>
     <string name="camera_permission_allow">Allow camera</string>
     <string name="switch_camera">Switch camera</string>
+
+    <string name="exercise_push_up">Push-up</string>
+    <string name="exercise_squat">Squat</string>
+
+    <string name="view_side">Side view</string>
+    <string name="view_front">Front view</string>
+    <string name="view_unknown">Get your whole body in the frame</string>
+
+    <string name="reps_label">reps</string>
+    <string name="set_label">Set %d</string>
+    <string name="previous_sets">Previous: %s</string>
+
+    <string name="hands_narrow">Hands: narrow</string>
+    <string name="hands_shoulder_width">Hands: shoulder width</string>
+    <string name="hands_wide">Hands: wide</string>
+    <string name="hands_under_shoulders">Hands: under shoulders</string>
+    <string name="hands_forward">Hands: ahead of shoulders</string>
+    <string name="hands_back">Hands: behind shoulders</string>
+
+    <string name="issue_not_deep_enough">Go deeper</string>
+    <string name="issue_hips_sagging">Lift your hips</string>
+    <string name="issue_hips_too_high">Lower your hips</string>
+    <string name="issue_hands_too_forward">Bring your hands back under your shoulders</string>
+    <string name="issue_hands_too_back">Move your hands forward, under your shoulders</string>
+    <string name="issue_hands_uneven">Center your hands</string>
+    <string name="issue_elbows_flared">Keep your elbows closer to your body</string>
+    <string name="issue_leaning_forward">Keep your chest up</string>
+    <string name="issue_heels_lifting">Keep your heels down</string>
+    <string name="issue_knees_caving_in">Push your knees out</string>
+
+    <plurals name="cue_set_done">
+        <item quantity="one">Set done: %d rep</item>
+        <item quantity="other">Set done: %d reps</item>
+    </plurals>
 </resources>

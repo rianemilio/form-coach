@@ -10,21 +10,24 @@ import androidx.compose.ui.unit.dp
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
 import dev.formcoach.app.pose.PoseState
 import dev.formcoach.domain.pose.Landmark
+import dev.formcoach.domain.pose.MIN_VISIBILITY
 import kotlin.math.max
 
-private const val MIN_VISIBILITY = 0.5f
 private val BoneColor = Color(0xFF4DD0E1)
+private val WarningBoneColor = Color(0xFFE53935)
 private val JointColor = Color.White
 
 /**
  * Draws the detected skeleton over a camera preview that uses
- * FILL_CENTER scaling. [mirrored] matches the front camera preview.
+ * FILL_CENTER scaling. [mirrored] matches the front camera preview;
+ * [warning] turns the bones red while a correction is showing.
  */
 @Composable
-fun SkeletonOverlay(state: PoseState, mirrored: Boolean, modifier: Modifier = Modifier) {
+fun SkeletonOverlay(state: PoseState, mirrored: Boolean, warning: Boolean, modifier: Modifier = Modifier) {
     val landmarks = state.frame?.landmarks ?: return
     if (state.imageWidth == 0 || state.imageHeight == 0) return
 
+    val boneColor = if (warning) WarningBoneColor else BoneColor
     Canvas(modifier) {
         val toScreen = { l: Landmark ->
             mapFillCenter(l, size, state.imageWidth, state.imageHeight, mirrored)
@@ -33,7 +36,7 @@ fun SkeletonOverlay(state: PoseState, mirrored: Boolean, modifier: Modifier = Mo
             val start = landmarks[connection.start()]
             val end = landmarks[connection.end()]
             if (start.visibility < MIN_VISIBILITY || end.visibility < MIN_VISIBILITY) continue
-            drawLine(BoneColor, toScreen(start), toScreen(end), strokeWidth = 4.dp.toPx())
+            drawLine(boneColor, toScreen(start), toScreen(end), strokeWidth = 4.dp.toPx())
         }
         for (landmark in landmarks) {
             if (landmark.visibility < MIN_VISIBILITY) continue
