@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class PoseSmootherTest {
-    private fun frame(t: Long, x: Float) = PoseFrame(t, listOf(Landmark(x, 0.5f, 0f, 1f)))
+    private fun frame(t: Long, x: Float) = PoseFrame(t, listOf(Landmark(x, 0.5f, 0f, 1f)), aspectRatio = 1f)
 
     @Test
     fun keepsVisibilityAndTimestamp() {

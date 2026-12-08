@@ -6,5 +6,8 @@ package dev.formcoach.domain.pose
  */
 data class Landmark(val x: Float, val y: Float, val z: Float, val visibility: Float)
 
-/** The landmarks detected in one camera frame. */
-data class PoseFrame(val timestampMs: Long, val landmarks: List<Landmark>)
+/**
+ * The landmarks detected in one camera frame. [aspectRatio] (width over
+ * height) is needed because x and y are normalized on different scales.
+ */
+data class PoseFrame(val timestampMs: Long, val landmarks: List<Landmark>, val aspectRatio: Float)

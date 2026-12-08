@@ -115,7 +115,8 @@ class PoseEngine(context: Context) : ImageAnalysis.Analyzer {
         }
         val detected = result.landmarks().firstOrNull()
         val frame = detected?.let { landmarks ->
-            smoother.smooth(PoseFrame(timestampMs, landmarks.map { it.toLandmark() }))
+            val aspectRatio = input.width.toFloat() / input.height
+            smoother.smooth(PoseFrame(timestampMs, landmarks.map { it.toLandmark() }, aspectRatio))
         }
         if (frame == null) smoother.reset()
         _state.update {
