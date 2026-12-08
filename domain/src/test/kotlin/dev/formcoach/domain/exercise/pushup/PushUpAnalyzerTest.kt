@@ -7,31 +7,16 @@ import dev.formcoach.domain.frontal
 import dev.formcoach.domain.pose.Point
 import dev.formcoach.domain.pose.Side
 import dev.formcoach.domain.profile
+import dev.formcoach.domain.pushUpProfile
 import dev.formcoach.domain.view.CameraView
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PushUpAnalyzerTest {
-    /** Plank in profile, head to the left; the forearm swings around the elbow. */
-    private fun plank(elbowAngle: Float = 180f, hipY: Float = 0.5f, wristShiftX: Float = 0f) = profile(
-        Side.LEFT,
-        mapOf(
-            Side::shoulder to Point(0.3f, 0.5f),
-            Side::elbow to Point(0.3f, 0.6f),
-            Side::wrist to forearmEnd(elbowAngle, wristShiftX),
-            Side::hip to Point(0.55f, hipY),
-            Side::ankle to Point(0.8f, 0.5f),
-        ),
-    )
-
-    private fun forearmEnd(elbowAngle: Float, shiftX: Float): Point {
-        val radians = Math.toRadians(elbowAngle.toDouble())
-        return Point(0.3f + 0.1f * sin(radians).toFloat() + shiftX, 0.6f - 0.1f * cos(radians).toFloat())
-    }
+    private fun plank(elbowAngle: Float = 180f, hipY: Float = 0.5f, wristShiftX: Float = 0f) =
+        pushUpProfile(elbowAngle, hipY, wristShiftX)
 
     @Test
     fun straightPlankWithHandsUnderShouldersIsClean() {

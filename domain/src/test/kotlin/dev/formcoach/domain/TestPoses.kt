@@ -4,6 +4,8 @@ import dev.formcoach.domain.pose.Landmark
 import dev.formcoach.domain.pose.Point
 import dev.formcoach.domain.pose.PoseFrame
 import dev.formcoach.domain.pose.Side
+import kotlin.math.cos
+import kotlin.math.sin
 
 private const val LANDMARK_COUNT = 33
 
@@ -37,4 +39,26 @@ fun frontal(centerX: Float, joints: Map<Side.() -> Int, Pair<Float, Float>>, tim
         }
     }
     return pose(points, timestampMs)
+}
+
+/** Push-up plank in profile, head to the left; the forearm swings around the elbow. */
+fun pushUpProfile(
+    elbowAngle: Float = 180f,
+    hipY: Float = 0.5f,
+    wristShiftX: Float = 0f,
+    timestampMs: Long = 0,
+): PoseFrame {
+    val radians = Math.toRadians(elbowAngle.toDouble())
+    val wrist = Point(0.3f + 0.1f * sin(radians).toFloat() + wristShiftX, 0.6f - 0.1f * cos(radians).toFloat())
+    return profile(
+        Side.LEFT,
+        mapOf(
+            Side::shoulder to Point(0.3f, 0.5f),
+            Side::elbow to Point(0.3f, 0.6f),
+            Side::wrist to wrist,
+            Side::hip to Point(0.55f, hipY),
+            Side::ankle to Point(0.8f, 0.5f),
+        ),
+        timestampMs,
+    )
 }
