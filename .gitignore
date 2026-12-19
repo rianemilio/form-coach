@@ -5,6 +5,8 @@ local.properties
 .idea/
 *.iml
 captures/
+# Personal pose recordings stay on the local machine
+recordings/
 # Signing material must never be committed
 *.jks
 *.keystore
